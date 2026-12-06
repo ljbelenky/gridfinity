@@ -1,0 +1,10 @@
+name,expression,unit,comment
+pitch,42 mm,mm,Gridfinity grid pitch (shared: gridfinity_shared.csv)
+clr,0.5 mm,mm,Gridfinity bin clearance (shared: gridfinity_shared.csv)
+notch_R,1 in,mm,Radius of the wall/lip junction notch cylinders (shared: gridfinity_shared.csv)
+notch_len,0.5 in,mm,Length of each junction notch cylinder (shared: gridfinity_shared.csv)
+magnet_pocket_d,0.5 in,mm,Embedded magnet pocket diameter for 31/64 in magnets (shared: gridfinity_shared.csv)
+magnet_pocket_h,0.1875 in,mm,Embedded magnet pocket height for 1/8 in magnets (shared: gridfinity_shared.csv)
+magnet_pocket_z,0.0625 in,mm,Magnet pocket bottom above the bin bottom (shared: gridfinity_shared.csv)
+block_size,0.5 in,mm,Side of the square cut-out cube at each wall/lip junction (shared: gridfinity_shared.csv)
+block_z,0.25 in,mm,Height of the cut-out cube centre above the floor it sits on (shared: gridfinity_shared.csv)

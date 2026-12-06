@@ -1,0 +1,9 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "magnet_pocket_d", "expression": "0.5 in", "comment": "Embedded magnet pocket diameter (31/64 in magnet + clearance)"}},
+    {"command": "parameters.add", "params": {"name": "magnet_pocket_h", "expression": "0.1875 in", "comment": "Embedded magnet pocket height (1/8 in magnet + clearance)"}},
+    {"command": "parameters.add", "params": {"name": "magnet_pocket_z", "expression": "0.0625 in", "comment": "Height of pocket bottom above the bottom of the bin"}},
+    {"command": "solid.cylinder", "params": {"diameter": "magnet_pocket_d", "height": "magnet_pocket_h", "base": ["-(gx-1)*pitch/2", "-(gy-1)*pitch/2", "magnet_pocket_z"], "operation": "cut", "name": "MagnetPocket"}},
+    {"command": "solid.pattern.rectangular", "params": {"features": ["MagnetPocket"], "dir1": [1, 0, 0], "count1": "gx", "spacing1": "pitch", "dir2": [0, 1, 0], "count2": "gy", "spacing2": "pitch", "name": "MagnetPockets"}}
+  ]
+}
