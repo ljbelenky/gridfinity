@@ -8,11 +8,11 @@ This is a set of storage parts for the [Gridfinity](https://gridfinity.xyz/) sys
 
 **Fully compatible.** These parts are 100% compatible with standard Gridfinity. They use the standard 42 mm grid, 7 mm height units, foot profile, baseplate cell profile and stacking lip. The bins fit any standard Gridfinity baseplate, and standard bins fit this baseplate.
 
-**One change to the grid.** The grid is modified to make it easier to print. The raised points where walls meet have been removed:
+**One change to the grid.** The grid is modified to make it easier to print and to clean. The raised points where walls meet have been removed:
 - on the baseplate, where cell walls cross and where they meet the outer wall;
 - on the bins, where the stacking lips meet.
 
-These intersections are small, sharp peaks that tend to print poorly. Bins locate on the sloped sides of the walls, not on the peaks, so removing them doesn't change how parts fit, hold or stack.
+These intersections are small, sharp peaks that tend to print poorly. They also trap dust and debris in the corners of each cell; with them removed, the cells are open at the corners and are easier to wipe or blow clean. Bins locate on the sloped sides of the walls, not on the peaks, so removing them doesn't change how parts fit, hold or stack.
 
 ## About these files
 
@@ -46,13 +46,8 @@ The parts are modelled in **SolidCraft** (`.sc` files) and are fully parametric.
 
 | File | Contents |
 |---|---|
-| `README.md` | This file |
 | `gridfinity_shared.csv` | Parameters shared by all the designs (see [Shared parameters](#shared-parameters-gridfinity_sharedcsv)) |
 | `gridfinity_magnet_pockets.json` | SolidCraft script that adds magnet pockets to a bin |
-| `images/baseplate/baseplate_3x5.png` | Render of the baseplate |
-| `images/superglue/superglue_2x2.png` | Render of the 2 × 2 superglue bin |
-| `images/clippers/clippers_2x4.png` | Render of the clipper bin |
-| `.gitignore` | Keeps SolidCraft backups (`*.bak`), FreeCAD backups (`*.FCBak`) and lock files (`*.lock`) out of the repository |
 
 ---
 
