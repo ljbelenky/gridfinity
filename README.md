@@ -89,6 +89,8 @@ Gridfinity has no standard baseplate thickness. Only the 4.65 mm cell profile is
 
 <img src="images/superglue/superglue_2x2.png" alt="2 × 2 superglue bin with one round and three oval bottle pockets" width="70%">
 
+<img src="images/superglue/superglue.jpeg" alt="Printed 2 × 2 superglue bin in black, holding four superglue bottles" width="40%">
+
 A **2 × 2, 4U** bin (83.5 × 83.5 × 31.75 mm) that holds four superglue bottles: one round and three oval.
 
 - **Round pocket:** `round_d` = 1.5″ + 1 mm (39.1 mm), in the top-left quarter.
@@ -109,6 +111,8 @@ This design does not yet import `gridfinity_shared.csv`.
 ## Clipper bin: `clippers/clipper_bin.sc`
 
 <img src="images/clippers/clippers_2x4.png" alt="2 × 4 clipper bin with the traced clipper pocket, finger trough and interior lips" width="70%">
+
+<img src="images/clippers/clippers.jpeg" alt="The wire clippers the bin was designed for, next to a dial caliper on grid paper" width="70%">
 
 A **2 × 4, 4U** bin (83.5 × 167.5 × 31.75 mm) with a pocket shaped to a pair of wire clippers.
 
