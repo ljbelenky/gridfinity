@@ -1,6 +1,22 @@
 # Gridfinity parts
 
-Parametric [Gridfinity](https://gridfinity.xyz/) storage parts modelled in **SolidCraft** (`.sc` files). Every size is a named parameter, so a part can be resized by changing parameters rather than editing features.
+## Introduction
+
+This is a set of storage parts for the [Gridfinity](https://gridfinity.xyz/) system: a baseplate and two custom bins.
+
+**Thanks to Zack Freedman.** Gridfinity was created by [Zack Freedman](https://www.youtube.com/@ZackFreedman) of Voidstar Lab and released as an open, modular storage system. Many thanks to him for the design and for sharing it so freely, and to the Gridfinity community that has grown around it.
+
+**Fully compatible.** These parts are 100% compatible with standard Gridfinity. They use the standard 42 mm grid, 7 mm height units, foot profile, baseplate cell profile and stacking lip. The bins fit any standard Gridfinity baseplate, and standard bins fit this baseplate.
+
+**One change to the grid.** The grid is modified to make it easier to print. The raised points where walls meet have been removed:
+- on the baseplate, where cell walls cross and where they meet the outer wall;
+- on the bins, where the stacking lips meet.
+
+These intersections are small, sharp peaks that tend to print poorly. Bins locate on the sloped sides of the walls, not on the peaks, so removing them doesn't change how parts fit, hold or stack.
+
+## About these files
+
+The parts are modelled in **SolidCraft** (`.sc` files) and are fully parametric. Every size is a named parameter, so a part can be resized by changing its parameters rather than editing its features.
 
 | File | Part |
 |---|---|
