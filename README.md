@@ -18,16 +18,41 @@ These intersections are small, sharp peaks that tend to print poorly. Bins locat
 
 The parts are modelled in **SolidCraft** (`.sc` files) and are fully parametric. Every size is a named parameter, so a part can be resized by changing its parameters rather than editing its features.
 
-| File | Part |
+### Baseplate: `baseplate/`
+
+| File | Contents |
 |---|---|
-| `baseplate/gridfinity_baseplate.sc` | Baseplate with embedded steel plates |
-| `superglue/superglue_2x2.sc` | 2 × 2 bin for four superglue bottles |
-| `clippers/clipper_bin.sc` | 2 × 4 bin with a traced pocket for wire clippers |
-| `*/*.stl`, `*/*.step` | Ready-made exports of each design, next to its `.sc` file: STL for slicers, STEP for other CAD programs |
-| `gridfinity_shared.csv` | Parameters shared by all the designs |
+| `gridfinity_baseplate.sc` | SolidCraft design: 5 × 3 baseplate with embedded steel plates |
+| `gridfinity_baseplate.stl` | Mesh for slicers |
+| `gridfinity_baseplate.step` | Solid model for other CAD programs |
+
+### Superglue bin: `superglue/`
+
+| File | Contents |
+|---|---|
+| `superglue_2x2.sc` | SolidCraft design: 2 × 2 bin for four superglue bottles |
+| `superglue_2x2.stl` | Mesh for slicers |
+| `superglue_2x2.step` | Solid model for other CAD programs |
+
+### Clipper bin: `clippers/`
+
+| File | Contents |
+|---|---|
+| `clipper_bin.sc` | SolidCraft design: 2 × 4 bin with a traced pocket for wire clippers |
+| `clipper_bin.stl` | Mesh for slicers |
+| `clipper_bin.step` | Solid model for other CAD programs |
+
+### Shared files
+
+| File | Contents |
+|---|---|
+| `README.md` | This file |
+| `gridfinity_shared.csv` | Parameters shared by all the designs (see [Shared parameters](#shared-parameters-gridfinity_sharedcsv)) |
 | `gridfinity_magnet_pockets.json` | SolidCraft script that adds magnet pockets to a bin |
-| `clippers.pdf` | Scan of the clipper outline used for `clipper_bin` |
-| `images/` | Renders of each design, shown below |
+| `images/baseplate/baseplate_3x5.png` | Render of the baseplate |
+| `images/superglue/superglue_2x2.png` | Render of the 2 × 2 superglue bin |
+| `images/clippers/clippers_2x4.png` | Render of the clipper bin |
+| `.gitignore` | Keeps SolidCraft backups (`*.bak`), FreeCAD backups (`*.FCBak`) and lock files (`*.lock`) out of the repository |
 
 ---
 
@@ -93,7 +118,7 @@ This design does not yet import `gridfinity_shared.csv`.
 A **2 × 4, 4U** bin (83.5 × 167.5 × 31.75 mm) with a pocket shaped to a pair of wire clippers.
 
 - **Clipper pocket:**
-  - **Source:** traced from `clippers.pdf`, a pen outline on 5 mm dot-grid paper, scaled from the dots.
+  - **Source:** traced from a scan of a pen outline of the clippers on 5 mm dot-grid paper, scaled from the dots.
   - **Shape:** straightened, made symmetrical and smoothed, then drawn as a symmetric spline. It measures about 77 × 128 mm.
   - **Depth:** sized for clippers 19/32″ (15.1 mm) thick (`tool_t`). The pocket floor is at `floor_z = H − tool_gap − tool_t`, so the clippers sit 2 mm (`tool_gap`) below the lip seat and bins can stack on top.
 - **Finger trough:** a cylinder of radius 15 mm (`scoop_r`) running across the bin at `scoop_y` = −64 mm, for lifting the clippers out.
