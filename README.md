@@ -79,7 +79,7 @@ An N × M baseplate (currently **5 × 3**, 210 × 126 mm) with the standard cell
   - Every wall crossing, every place an inner wall meets the outer wall, and every outer corner gets the same cut.
   - Each cut is two cylinders of radius 1″ and length ½″, one along X and one along Y. Both touch the cell floor.
   - Each cut also has a ½″ cube, centred ¼″ above the cell floor.
-- **Key parameters:** `N`, `M`, `plate_R`, `plate_d`, `plate_t`, `plate_clr`, `plate_headroom`, `pocket_floor`, `pocket_cover`.
+- **Key parameters:** `N`, `M`, `plate_R`, `plate_d`, `plate_t`, `pocket_d`, `plate_headroom`, `pocket_floor`, `pocket_cover`.
 
 Gridfinity has no standard baseplate thickness. Only the 4.65 mm cell profile is fixed, so the 2.4 mm base can be changed without affecting how bins fit.
 
@@ -178,15 +178,15 @@ Every baseplate cell has a sealed round cavity holding a thin steel disc. The bi
 - **Quantity:** one per cell, so a 5 × 3 baseplate needs 15.
 - **Why steel plates:** the plates aren't magnets, so the bin magnets' polarity doesn't matter, and bins can go in any cell in any orientation.
 - **Why thin:** a 0.3 mm plate needs only a 1.4 mm pocket, which keeps the baseplate thin.
-- **If you use different plates:** measure them and set `plate_d` and `plate_t` to match. The pocket grows to fit, and a thicker plate makes the baseplate taller. To keep the height the same, reduce `pocket_floor` or `pocket_cover` by the same amount.
+- **If you use different plates:** measure them and set `pocket_d` to the pocket diameter you want, and `plate_t` to their thickness. A thicker plate makes the baseplate taller. To keep the height the same, reduce `pocket_floor` or `pocket_cover` by the same amount.
 
 #### The pocket
 
 | Item | Parameter | Value |
 |---|---|---|
 | Plate | `plate_d` × `plate_t` | 1.3″ (33.02 mm) diameter × 0.3 mm thick |
-| Radial clearance | `plate_clr` | 0.7 mm |
-| Pocket diameter | `pocket_d = plate_d + 2·plate_clr` | 34.42 mm |
+| Pocket diameter | `pocket_d` | 1 13/32″ (35.72 mm) |
+| Radial clearance | `plate_clr = (pocket_d − plate_d)/2` | 1.35 mm |
 | Headroom above plate | `plate_headroom` | 1.1 mm |
 | Pocket height | `pocket_h = plate_t + plate_headroom` | 1.4 mm |
 | Material below pocket | `pocket_floor` | 0.5 mm |
