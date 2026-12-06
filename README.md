@@ -20,15 +20,14 @@ The parts are modelled in **SolidCraft** (`.sc` files) and are fully parametric.
 
 | File | Part |
 |---|---|
-| `gridfinity_baseplate.sc` | Baseplate with embedded steel plates |
-| `superglue_2x2.sc` | 2 × 2 bin for four superglue bottles |
-| `clipper_bin.sc` | 2 × 4 bin with a traced pocket for wire clippers |
+| `baseplate/gridfinity_baseplate.sc` | Baseplate with embedded steel plates |
+| `superglue/superglue_2x2.sc` | 2 × 2 bin for four superglue bottles |
+| `clippers/clipper_bin.sc` | 2 × 4 bin with a traced pocket for wire clippers |
+| `*/*.stl`, `*/*.step` | Ready-made exports of each design, next to its `.sc` file: STL for slicers, STEP for other CAD programs |
 | `gridfinity_shared.csv` | Parameters shared by all the designs |
 | `gridfinity_magnet_pockets.json` | SolidCraft script that adds magnet pockets to a bin |
 | `clippers.pdf` | Scan of the clipper outline used for `clipper_bin` |
 | `images/` | Renders of each design, shown below |
-
-Older files are kept for reference: `superglue.sc` (the 4 × 1 superglue bin), and the FreeCAD files `Parametric_Gridfinity-*.FCStd`, `caliper_holder.FCStd` and `snippers.FCStd`. The `.sc.bak` files are automatic backups.
 
 ---
 
@@ -47,7 +46,7 @@ A bin's body runs from z = 4.75 mm (the top of the feet) to `H + 3.75 mm`, where
 
 ---
 
-## Baseplate: `gridfinity_baseplate.sc`
+## Baseplate: `baseplate/gridfinity_baseplate.sc`
 
 <img src="images/baseplate/baseplate_3x5.png" alt="5 × 3 baseplate showing the cell grid and the cut-outs where the cell walls meet" width="70%">
 
@@ -66,7 +65,7 @@ Gridfinity has no standard baseplate thickness. Only the 4.65 mm cell profile is
 
 ---
 
-## Superglue bin: `superglue_2x2.sc`
+## Superglue bin: `superglue/superglue_2x2.sc`
 
 <img src="images/superglue/superglue_2x2.png" alt="2 × 2 superglue bin with one round and three oval bottle pockets" width="70%">
 
@@ -81,13 +80,13 @@ A **2 × 2, 4U** bin (83.5 × 83.5 × 31.75 mm) that holds four superglue bottle
 - **Magnets:** the standard magnet pocket in each of the 4 feet. See below.
 - **Volume:** about 102,831 mm³.
 
-The pockets were enlarged by 1 mm because the bottles were a tight fit. `superglue.sc` is the earlier 4 × 1 version of the same bin.
+The pockets were enlarged by 1 mm because the bottles were a tight fit.
 
 This design does not yet import `gridfinity_shared.csv`.
 
 ---
 
-## Clipper bin: `clipper_bin.sc`
+## Clipper bin: `clippers/clipper_bin.sc`
 
 <img src="images/clippers/clippers_2x4.png" alt="2 × 4 clipper bin with the traced clipper pocket, finger trough and interior lips" width="70%">
 
