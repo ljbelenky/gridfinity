@@ -6,11 +6,11 @@ This is a set of storage parts for the [Gridfinity](https://gridfinity.xyz/) sys
 
 **Thanks to Zack Freedman.** Gridfinity was created by [Zack Freedman](https://www.youtube.com/@ZackFreedman) of Voidstar Lab and released as an open, modular storage system. Many thanks to him for the design and for sharing it so freely, and to the Gridfinity community that has grown around it.
 
-**Fully compatible.** These parts are 100% compatible with standard Gridfinity. They use the standard 42 mm grid, 7 mm height units, foot profile, baseplate cell profile and stacking lip. The bins fit any standard Gridfinity baseplate, and standard bins fit this baseplate.
+**Fully compatible.** These parts are 100% compatible with standard Gridfinity. They use the standard 42 mm grid, 7 mm height units, foot profile and baseplate cell profile, and the clipper bin has the standard stacking lip. The bins fit any standard Gridfinity baseplate, and standard bins fit this baseplate.
 
 **One change to the grid.** The grid is modified to make it easier to print and to clean. The raised points where walls meet have been removed:
 - on the baseplate, where cell walls cross and where they meet the outer wall;
-- on the bins, where the stacking lips meet.
+- on the clipper bin, where the stacking lips meet.
 
 These intersections are small, sharp peaks that tend to print poorly. They also trap dust and debris in the corners of each cell; with them removed, the cells are open at the corners and are easier to wipe or blow clean. Bins locate on the sloped sides of the walls, not on the peaks, so removing them doesn't change how parts fit, hold or stack.
 
@@ -22,7 +22,7 @@ The parts are modelled in **SolidCraft** (`.sc` files) and are fully parametric.
 
 | File | Contents |
 |---|---|
-| `gridfinity_baseplate.sc` | SolidCraft design: 5 × 3 baseplate with embedded steel plates |
+| `gridfinity_baseplate.sc` | SolidCraft design: 5 × 3 baseplate with embedded steel plates and screw holes |
 | `gridfinity_baseplate.stl` | Mesh for slicers |
 | `gridfinity_baseplate.step` | Solid model for other CAD programs |
 
@@ -72,16 +72,17 @@ A bin's body runs from z = 4.75 mm (the top of the feet) to `H + 3.75 mm`, where
 
 An N × M baseplate (currently **5 × 3**, 210 × 126 mm) with the standard cell profile on top and an embedded steel plate under every cell, so magnetic bins hold in place.
 
-- **Overall height:** 7.05 mm. That is a 2.4 mm base plus the 4.65 mm cell profile.
+- **Overall height:** 7.65 mm. That is a 3.0 mm base plus the 4.65 mm cell profile.
 - **Corners:** R 5 mm (`plate_R`).
 - **Plate pockets:** one enclosed round pocket per cell. See the specification below.
 - **Junction cut-outs:** these remove the raised points where the cell walls meet:
   - Every wall crossing, every place an inner wall meets the outer wall, and every outer corner gets the same cut.
   - Each cut is two cylinders of radius 1″ and length ½″, one along X and one along Y. Both touch the cell floor.
   - Each cut also has a ½″ cube, centred ¼″ above the cell floor.
-- **Key parameters:** `N`, `M`, `plate_R`, `plate_d`, `plate_t`, `pocket_d`, `plate_headroom`, `pocket_floor`, `pocket_cover`.
+- **Screw holes:** a countersunk through-hole for a #8 flathead screw at every interior wall crossing, for fixing the baseplate to a drawer or bench. See the specification below.
+- **Key parameters:** `N`, `M`, `plate_R`, `plate_d`, `plate_t`, `pocket_d`, `plate_headroom`, `pocket_floor`, `pocket_cover`, `screw_d`, `screw_head_d`, `screw_cs_angle`.
 
-Gridfinity has no standard baseplate thickness. Only the 4.65 mm cell profile is fixed, so the 2.4 mm base can be changed without affecting how bins fit.
+Gridfinity has no standard baseplate thickness. Only the 4.65 mm cell profile is fixed, so the 3.0 mm base can be changed without affecting how bins fit.
 
 ---
 
@@ -129,7 +130,7 @@ A **2 × 4, 4U** bin (83.5 × 167.5 × 31.75 mm) with a pocket shaped to a pair 
 
 ---
 
-## Pocket specifications
+## Pocket and screw hole specifications
 
 > **Magnets and plates are optional.** The bins and baseplate work without them; bins just sit in the baseplate by gravity. Choose the support setting in your slicer to match:
 >
@@ -189,12 +190,28 @@ Every baseplate cell has a sealed round cavity holding a thin steel disc. The bi
 | Radial clearance | `plate_clr = (pocket_d − plate_d)/2` | 1.35 mm |
 | Headroom above plate | `plate_headroom` | 1.1 mm |
 | Pocket height | `pocket_h = plate_t + plate_headroom` | 1.4 mm |
-| Material below pocket | `pocket_floor` | 0.5 mm |
-| Material above pocket | `pocket_cover` | 0.5 mm |
-| Base thickness | `base_t = pocket_floor + pocket_h + pocket_cover` | 2.4 mm |
+| Material below pocket | `pocket_floor` | 0.7 mm |
+| Material above pocket | `pocket_cover` | 0.9 mm |
+| Base thickness | `base_t = pocket_floor + pocket_h + pocket_cover` | 3.0 mm |
 | Position | | Centred on each cell |
 
-**Printing:** add a pause at **z = 1.9 mm**, the top of the pocket. Drop a plate into each pocket, then resume.
+**Printing:** add a pause at **z = 2.1 mm**, the top of the pocket. Drop a plate into each pocket, then resume.
+
+### Screw holes (baseplate)
+
+The baseplate can be screwed down to a drawer or bench through countersunk holes at the interior wall crossings. The screws are optional.
+
+| Item | Parameter | Value |
+|---|---|---|
+| Screw | | #8 flathead |
+| Clearance hole | `screw_d` | 4.5 mm diameter, all the way through |
+| Countersink | `screw_head_d` | 9 mm diameter at the cell floor |
+| Countersink angle | `screw_cs_angle` | 82° (US standard) |
+| Position | | Each interior wall crossing |
+| Quantity | `(N − 1) × (M − 1)` | 8 on a 5 × 3 baseplate |
+
+- The screw heads sit flush with or just below the cell floor, so they don't get in the way of the bins.
+- The countersinks open upward, so the holes print without supports.
 
 ---
 
