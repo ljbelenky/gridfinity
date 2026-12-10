@@ -8,3 +8,5 @@ magnet_pocket_h,0.1875 in,mm,Embedded magnet pocket height for 1/8 in magnets (s
 magnet_pocket_z,0.0625 in,mm,Magnet pocket bottom above the bin bottom (shared: gridfinity_shared.csv)
 block_size,0.5 in,mm,Side of the square cut-out cube at each wall/lip junction (shared: gridfinity_shared.csv)
 block_z,0.25 in,mm,Height of the cut-out cube centre above the floor it sits on (shared: gridfinity_shared.csv)
+wall_keep,1/4 in,mm,Length of wall/lip left standing mid-edge between crossing cut-outs (shared: gridfinity_shared.csv)
+end_drop,0.5 in,mm,Wall/lip-end revolve axis sits this far below the floor or lip seat (shared: gridfinity_shared.csv)
