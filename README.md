@@ -64,6 +64,14 @@ The parts are modelled in **SolidCraft** (`.sc` files) and are fully parametric.
 | `screwdriver_bin.stl` | Mesh for slicers |
 | `screwdriver_bin.step` | Solid model for other CAD programs |
 
+### Screw bins: `screw_bins/`
+
+| File | Contents |
+|---|---|
+| `screw_bin_1x2.sc` | SolidCraft design: 1 × 2, 5U open bin for screws, with a scoop at one end |
+| `screw_bin_1x2.stl` | Mesh for slicers |
+| `screw_bin_1x2.step` | Solid model for other CAD programs |
+
 ### Shared files
 
 | File | Contents |
@@ -199,6 +207,28 @@ A **2 × 5, 5U** bin (83.5 × 209.5 × 35 mm) for a Kobalt 4V handheld electric 
 
 ---
 
+## Screw bins: `screw_bins/`
+
+Open bins for loose screws. Every screw bin follows the **screw bin standard** below; size and height can vary.
+
+### Screw bin standard
+
+- **Stacking lip:** a standard Gridfinity lip with [arched](#arched-walls) junctions, as on the clipper and pliers bins.
+- **Magnets:** the standard magnet pocket in every foot. See [Magnet pockets](#magnet-pockets-bins).
+- **Cavity:** one open compartment. The walls are 2.66 mm (`wall_t`), so they line up with the inner edge of the lip at the lip seat. The lip between cells is cut away, so the whole bin is one space.
+- **Floor:** 7.55 mm above the bin bottom (`floor_z`, 2.55 mm above the foot tops), which leaves 1.2 mm of plastic over the magnet pockets.
+- **Scoop fillet:** the bottom inside edge of the front wall (the −Y end) is rounded with a **20 mm radius** fillet, so screws can be slid up and out with a finger. Only that one edge is rounded; the other floor edges stay square.
+
+### 1 × 2 screw bin: `screw_bins/screw_bin_1x2.sc`
+
+A **1 × 2, 5U** bin (41.5 × 83.5 × 38.75 mm, lip included), the same height as the pliers bin.
+
+- **Magnets:** 2, one in each foot.
+- **Key parameters:** `gx`, `gy`, `hu`, `wall_t`, `floor_z`, plus the shared lip and magnet parameters.
+- **Volume:** about 43,242 mm³.
+
+---
+
 ## Pocket and screw hole specifications
 
 > **Magnets and plates are optional.** The bins and baseplate work without them; bins just sit in the baseplate by gravity. Choose the support setting in your slicer to match:
@@ -216,7 +246,7 @@ Every bin foot has a sealed cavity for a disc magnet. There is no hole in the bo
 
 - **Type:** round disc magnets, 31/64″ (12.3 mm) in diameter and 1/8″ (3.2 mm) thick.
 - **Source:** [Amazon B098WP6V4B](https://www.amazon.com/dp/B098WP6V4B).
-- **Quantity:** one per foot, so a 2 × 2 bin needs 4 a 2 × 4 bin (clipper) needs 8 and a 2 × 5 bin (screwdriver) needs 10.
+- **Quantity:** one per foot, so a 1 × 2 bin (screw bin) needs 2, a 2 × 2 bin needs 4, a 2 × 4 bin (clipper) needs 8 and a 2 × 5 bin (screwdriver) needs 10.
 - **Fit:** the ½″ pocket leaves about 0.2 mm of clearance around the magnet, and the 3/16″ pocket leaves 1/16″ (1.6 mm) above it, so the magnet drops in loosely and the layers printed over it don't catch it.
 - **Polarity:** the baseplate holds steel plates, not magnets, so the magnets can go in either way up.
 - **If you use different magnets:** change `magnet_pocket_d` and `magnet_pocket_h` in `gridfinity_shared.csv` and import it into each bin. Check that the pocket top stays below the bin floor, and move the print pause to the new pocket top.
@@ -301,7 +331,7 @@ SolidCraft has no live global parameters, so values common to several parts are 
 The import copies the values; it does not link them. A design keeps its old values until the CSV is imported again.
 
 **Current state:**
-- `gridfinity_baseplate.sc`, `clipper_bin.sc` and `screwdriver_bin.sc` import the CSV.
+- `gridfinity_baseplate.sc`, `clipper_bin.sc`, `screwdriver_bin.sc` and `screw_bin_1x2.sc` import the CSV.
 - `arched_baseplate_5x3.sc` imported it before `wall_keep` and `end_drop` were added, so it has its own copies of those two (with the same values). Import the CSV again to bring them under the shared file.
 - `superglue_2x2.sc` does not yet.
 - Grid sizes stay in each design: `N` and `M` for the baseplate, `gx` and `gy` for bins.
